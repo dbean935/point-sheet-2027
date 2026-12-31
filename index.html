@@ -1,583 +1,659 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#0f172a">
-  <title>2027 Points</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="icon.png">
-  <link rel="apple-touch-icon" href="icon.png">
-  <style>
-    :root {
-      --bg: #0f172a; --card: #1e293b; --border: #334155;
-      --text: #f8fafc; --muted: #94a3b8;
-      --accent: #14b8a6; --red: #ef4444; --amber: #f59e0b;
-    }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; padding: 14px 14px 140px;
-      background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-    .wrap { max-width: 460px; margin: 0 auto; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>2027 Points</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root {
+--bg: #0f172a; --card: #1e293b; --border: #334155;
+--text: #f8fafc; --muted: #94a3b8;
+--accent: #14b8a6; --red: #ef4444; --amber: #f59e0b;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+margin: 0; padding: 14px 14px 140px;
+background: var(--bg); color: var(--text);
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 460px; margin: 0 auto; }
 
-    /* PIN Lock Screen */
-    .pin-screen { max-width: 340px; margin: 90px auto 0; text-align: center; }
-    .pin-screen h2 { margin: 0 0 8px; font-size: 24px; }
-    .pin-in {
-      width: 100%; padding: 14px; font-size: 22px; text-align: center; letter-spacing: 6px;
-      border-radius: 12px; background: var(--card); color: var(--text);
-      border: 1px solid var(--border); margin: 16px 0 12px;
-    }
-    .pin-err { color: var(--red); font-size: 13px; min-height: 18px; margin-bottom: 10px; }
+/* PIN Lock Screen */
+.pin-screen { max-width: 340px; margin: 90px auto 0; text-align: center; }
+.pin-screen h2 { margin: 0 0 8px; font-size: 24px; }
+.pin-in {
+width: 100%; padding: 14px; font-size: 22px; text-align: center; letter-spacing: 6px;
+border-radius: 12px; background: var(--card); color: var(--text);
+border: 1px solid var(--border); margin: 16px 0 12px;
+}
+.pin-err { color: var(--red); font-size: 13px; min-height: 18px; margin-bottom: 10px; }
 
-    .date-banner {
-      background: linear-gradient(135deg, #0f766e, #1e293b);
-      border: 1px solid #2dd4bf55; border-radius: 16px;
-      padding: 16px; margin-bottom: 14px; text-align: center;
-    }
-    .date-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .nav-btn {
-      background: #0f172a99; color: var(--text); border: 1px solid #2dd4bf55;
-      border-radius: 12px; width: 44px; height: 44px; font-size: 22px; font-weight: 700; cursor: pointer;
-    }
-    .dow { font-size: 30px; font-weight: 800; letter-spacing: 1px; line-height: 1.1; text-transform: uppercase; }
-    .full-date { font-size: 16px; font-weight: 600; color: #ccfbf1; margin-top: 4px; }
-    .meta-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
-    .pill-catchup { background: var(--amber); color: #0f172a; }
-    .pill-today   { background: var(--accent); color: #0f172a; }
-    .pill-logged  { background: #334155; color: #cbd5e1; }
-    input[type="date"] {
-      background: #0f172a99; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 5px 8px; font-size: 12px;
-    }
-    .jump-btn {
-      background: #0f172acc; color: #2dd4bf; border: 1px solid #2dd4bf66;
-      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
+.date-banner {
+background: linear-gradient(135deg, #0f766e, #1e293b);
+border: 1px solid #2dd4bf55; border-radius: 16px;
+padding: 16px; margin-bottom: 14px; text-align: center;
+}
+.date-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nav-btn {
+background: #0f172a99; color: var(--text); border: 1px solid #2dd4bf55;
+border-radius: 12px; width: 44px; height: 44px; font-size: 22px; font-weight: 700; cursor: pointer;
+}
+.dow { font-size: 30px; font-weight: 800; letter-spacing: 1px; line-height: 1.1; text-transform: uppercase; }
+.full-date { font-size: 16px; font-weight: 600; color: #ccfbf1; margin-top: 4px; }
+.meta-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+.pill-catchup { background: var(--amber); color: #0f172a; }
+.pill-today   { background: var(--accent); color: #0f172a; }
+.pill-logged  { background: #334155; color: #cbd5e1; }
+input[type="date"] {
+background: #0f172a99; color: var(--text); border: 1px solid var(--border);
+border-radius: 8px; padding: 5px 8px; font-size: 12px;
+}
+.jump-btn {
+background: #0f172acc; color: #2dd4bf; border: 1px solid #2dd4bf66;
+border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
 
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
-    }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .label { font-size: 15px; font-weight: 700; }
-    .sub { font-size: 12px; color: var(--muted); }
+.card {
+background: var(--card); border: 1px solid var(--border);
+border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.label { font-size: 15px; font-weight: 700; }
+.sub { font-size: 12px; color: var(--muted); }
 
-    .btn-row { display: flex; gap: 6px; }
-    .opt {
-      flex: 1; padding: 12px 4px; border-radius: 10px;
-      background: #0f172a; color: var(--muted); border: 1px solid var(--border);
-      font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-    .opt.active      { background: var(--accent); color: #0f172a; border-color: var(--accent); }
-    .opt.active-zero { background: #475569; color: #fff; border-color: #64748b; }
+.btn-row { display: flex; gap: 6px; }
+.opt {
+flex: 1; padding: 12px 4px; border-radius: 10px;
+background: #0f172a; color: var(--muted); border: 1px solid var(--border);
+font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.opt.active      { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+.opt.active-zero { background: #475569; color: #fff; border-color: #64748b; }
 
-    .reason-wrap { margin-top: 10px; display: none; }
-    .reason-in {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      background: #0f172a; color: var(--text); border: 1px solid #f59e0b88; font-size: 14px;
-    }
-    .reason-in.err { border-color: var(--red); box-shadow: 0 0 0 2px #ef444444; }
+.reason-wrap { margin-top: 10px; display: none; }
+.reason-in {
+width: 100%; padding: 10px 12px; border-radius: 10px;
+background: #0f172a; color: var(--text); border: 1px solid #f59e0b88; font-size: 14px;
+}
+.reason-in.err { border-color: var(--red); box-shadow: 0 0 0 2px #ef444444; }
 
-    .stepper { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
-    .stepper input {
-      width: 64px; text-align: center; padding: 8px; border-radius: 8px;
-      background: #0f172a; color: var(--text); border: 1px solid var(--border); font-size: 15px; font-weight: 700;
-    }
-    .text-in {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      background: #0f172a; color: var(--text); border: 1px solid var(--border); font-size: 15px;
-    }
+.stepper { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.stepper input {
+width: 64px; text-align: center; padding: 8px; border-radius: 8px;
+background: #0f172a; color: var(--text); border: 1px solid var(--border); font-size: 15px; font-weight: 700;
+}
+.text-in {
+width: 100%; padding: 10px 12px; border-radius: 10px;
+background: #0f172a; color: var(--text); border: 1px solid var(--border); font-size: 15px;
+}
 
-    .sc-title { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; }
-    .sc-big { font-size: 32px; font-weight: 800; margin: 4px 0 2px; }
-    .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .sc-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
-    .sc-box-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
-    .bar-bg { height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
-    .hit { color: #2dd4bf; }
+.sc-title { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.8px; }
+.sc-big { font-size: 32px; font-weight: 800; margin: 4px 0 2px; }
+.sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.sc-box { background: #0f172a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+.sc-box-val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+.bar-bg { height: 7px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-top: 8px; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.hit { color: #2dd4bf; }
 
-    .save-bar {
-      position: fixed; left: 0; right: 0; bottom: 58px;
-      background: #0f172aee; border-top: 1px solid var(--border); padding: 10px 14px;
-    }
-    .save-btn {
-      width: 100%; max-width: 460px; display: block; margin: 0 auto;
-      padding: 14px; border: none; border-radius: 12px;
-      background: var(--accent); color: #0f172a; font-size: 16px; font-weight: 800; cursor: pointer;
-    }
-    .save-btn:disabled { opacity: 0.5; }
+/* Weight Tab */
+.weight-wrap { max-width: 360px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 14px; }
+.weight-in {
+width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+background: var(--card); color: var(--text); font-size: 28px; font-weight: 700;
+text-align: center; outline: none;
+}
+.weight-notes {
+width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+background: var(--card); color: var(--text); font-size: 16px; outline: none;
+}
+.weight-in:focus, .weight-notes:focus { border-color: var(--accent); }
+.weight-msg { text-align: center; font-size: 14px; min-height: 20px; color: var(--muted); }
+.weight-msg.ok { color: #2dd4bf; }
+.weight-msg.err { color: #f87171; }
 
-    .tab-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; height: 58px;
-      background: #0b1120; border-top: 1px solid var(--border); display: none; justify-content: center;
-    }
-    .tab-inner { display: flex; width: 100%; max-width: 460px; }
-    .tab-btn {
-      flex: 1; background: none; border: none; color: var(--muted);
-      font-size: 14px; font-weight: 700; cursor: pointer;
-    }
-    .tab-btn.active { color: var(--accent); border-top: 2px solid var(--accent); }
+.save-bar {
+position: fixed; left: 0; right: 0; bottom: 58px;
+background: #0f172aee; border-top: 1px solid var(--border); padding: 10px 14px;
+}
+.save-btn {
+width: 100%; max-width: 460px; display: block; margin: 0 auto;
+padding: 14px; border: none; border-radius: 12px;
+background: var(--accent); color: #0f172a; font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.save-btn:disabled { opacity: 0.5; }
 
-    .toast {
-      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
-      background: #10b981; color: #052e16; font-weight: 700; font-size: 14px;
-      padding: 10px 18px; border-radius: 999px; display: none; z-index: 99;
-    }
-    .toast.err { background: var(--red); color: #fff; }
-    .loading { text-align: center; color: var(--muted); padding: 50px 0; font-size: 15px; }
-  </style>
+.tab-bar {
+position: fixed; left: 0; right: 0; bottom: 0; height: 58px;
+background: #0b1120; border-top: 1px solid var(--border); display: none; justify-content: center;
+}
+.tab-inner { display: flex; width: 100%; max-width: 460px; }
+.tab-btn {
+flex: 1; background: none; border: none; color: var(--muted);
+font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.tab-btn.active { color: var(--accent); border-top: 2px solid var(--accent); }
+
+.toast {
+position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+background: #10b981; color: #052e16; font-weight: 700; font-size: 14px;
+padding: 10px 18px; border-radius: 999px; display: none; z-index: 99;
+}
+.toast.err { background: var(--red); color: #fff; }
+.loading { text-align: center; color: var(--muted); padding: 50px 0; font-size: 15px; }
+</style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
-  <div class="wrap">
-    <!-- PIN SCREEN -->
-    <div id="pinScreen" class="pin-screen" style="display:none;">
-      <h2>2027 Point Sheet</h2>
-      <div class="sub">Enter your PIN to connect</div>
-      <input type="password" inputmode="numeric" id="pinInput" class="pin-in" placeholder="••••" onkeydown="if(event.key==='Enter') unlock()">
-      <div id="pinErr" class="pin-err"></div>
-      <button id="unlockBtn" class="save-btn" onclick="unlock()">Unlock</button>
-    </div>
+<div id="toast" class="toast"></div>
+<div class="wrap">
+<!-- PIN SCREEN -->
+<div id="pinScreen" class="pin-screen" style="display:none;">
+<h2>2027 Point Sheet</h2>
+<div class="sub">Enter your PIN to connect</div>
+<input type="password" inputmode="numeric" id="pinInput" class="pin-in" placeholder="••••" onkeydown="if(event.key==='Enter') unlock()">
+<div id="pinErr" class="pin-err"></div>
+<button id="unlockBtn" class="save-btn" onclick="unlock()">Unlock</button>
+</div>
 
-    <div id="loading" class="loading" style="display:none;">Loading 2027 Point Sheet...</div>
+<div id="loading" class="loading" style="display:none;">Loading 2027 Point Sheet...</div>
 
-    <!-- LOG TAB -->
-    <div id="logView" style="display:none;">
-      <div class="date-banner">
-        <div class="date-nav">
-          <button class="nav-btn" onclick="shiftDate(-1)">&lsaquo;</button>
-          <div>
-            <div id="dow" class="dow">MONDAY</div>
-            <div id="fullDate" class="full-date">January 4, 2027</div>
-          </div>
-          <button class="nav-btn" onclick="shiftDate(1)">&rsaquo;</button>
-        </div>
-        <div class="meta-row">
-          <span id="statusPill" class="pill pill-today">TODAY</span>
-          <input type="date" id="datePicker" min="2027-01-04" max="2028-01-02" onchange="loadDate(this.value)">
-          <button id="jumpBtn" class="jump-btn" style="display:none;" onclick="loadDate(nextUnloggedStr)">Next Unlogged</button>
-        </div>
-      </div>
+<!-- LOG TAB -->
+<div id="logView" style="display:none;">
+<div class="date-banner">
+<div class="date-nav">
+<button class="nav-btn" onclick="shiftDate(-1)">&lsaquo;</button>
+<div>
+<div id="dow" class="dow">MONDAY</div>
+<div id="fullDate" class="full-date">January 4, 2027</div>
+</div>
+<button class="nav-btn" onclick="shiftDate(1)">&rsaquo;</button>
+</div>
+<div class="meta-row">
+<span id="statusPill" class="pill pill-today">TODAY</span>
+<input type="date" id="datePicker" min="2027-01-04" max="2028-01-02" onchange="loadDate(this.value)">
+<button id="jumpBtn" class="jump-btn" style="display:none;" onclick="loadDate(nextUnloggedStr)">Next Unlogged</button>
+</div>
+</div>
 
-      <div class="card">
-        <div class="card-head">
-          <span class="label">90 Min Fitness</span>
-          <span class="sub">1 pt / 30 min (21/wk cap)</span>
-        </div>
-        <div class="btn-row" id="fitBtns"></div>
-        <div class="stepper" id="fitExtra" style="display:none;">
-          <span class="sub">Custom pts:</span>
-          <input type="number" id="fitCustom" min="0" max="30" oninput="setVal('fitness', Number(this.value))">
-        </div>
-      </div>
+<div class="card">
+<div class="card-head">
+<span class="label">90 Min Fitness</span>
+<span class="sub">1 pt / 30 min (21/wk cap)</span>
+</div>
+<div class="btn-row" id="fitBtns"></div>
+<div class="stepper" id="fitExtra" style="display:none;">
+<span class="sub">Custom pts:</span>
+<input type="number" id="fitCustom" min="0" max="30" oninput="setVal('fitness', Number(this.value))">
+</div>
+</div>
 
-      <div class="card">
-        <div class="card-head">
-          <span class="label">No L Food</span>
-          <span class="sub">6 or 0</span>
-        </div>
-        <div class="btn-row">
-          <button class="opt" id="lfood-6" onclick="setVal('noLFood', 6)">6 (Clean)</button>
-          <button class="opt" id="lfood-0" onclick="setVal('noLFood', 0, true)">0 (Missed)</button>
-        </div>
-        <div class="reason-wrap" id="wrap-noLFood">
-          <input type="text" id="reason-noLFood" class="reason-in" placeholder="Why did you miss No L Food? (required)" oninput="setReason('noLFood', this.value)">
-        </div>
-      </div>
+<div class="card">
+<div class="card-head">
+<span class="label">No L Food</span>
+<span class="sub">6 or 0</span>
+</div>
+<div class="btn-row">
+<button class="opt" id="lfood-6" onclick="setVal('noLFood', 6)">6 (Clean)</button>
+<button class="opt" id="lfood-0" onclick="setVal('noLFood', 0, true)">0 (Missed)</button>
+</div>
+<div class="reason-wrap" id="wrap-noLFood">
+<input type="text" id="reason-noLFood" class="reason-in" placeholder="Why did you miss No L Food? (required)" oninput="setReason('noLFood', this.value)">
+</div>
+</div>
 
-      <div class="card">
-        <div class="card-head">
-          <span class="label">8 PM Rule</span>
-          <span class="sub">6 or 0</span>
-        </div>
-        <div class="btn-row">
-          <button class="opt" id="pm-6" onclick="setVal('eightPm', 6)">6 (Hit)</button>
-          <button class="opt" id="pm-0" onclick="setVal('eightPm', 0, true)">0 (Missed)</button>
-        </div>
-        <div class="reason-wrap" id="wrap-eightPm">
-          <input type="text" id="reason-eightPm" class="reason-in" placeholder="Why did you miss 8 PM Rule? (required)" oninput="setReason('eightPm', this.value)">
-        </div>
-      </div>
+<div class="card">
+<div class="card-head">
+<span class="label">8 PM Rule</span>
+<span class="sub">6 or 0</span>
+</div>
+<div class="btn-row">
+<button class="opt" id="pm-6" onclick="setVal('eightPm', 6)">6 (Hit)</button>
+<button class="opt" id="pm-0" onclick="setVal('eightPm', 0, true)">0 (Missed)</button>
+</div>
+<div class="reason-wrap" id="wrap-eightPm">
+<input type="text" id="reason-eightPm" class="reason-in" placeholder="Why did you miss 8 PM Rule? (required)" oninput="setReason('eightPm', this.value)">
+</div>
+</div>
 
-      <div class="card">
-        <div class="card-head">
-          <span class="label">No Proc Sugar</span>
-          <span class="sub">4 or 0</span>
-        </div>
-        <div class="btn-row">
-          <button class="opt" id="sug-4" onclick="setVal('sugar', 4)">4 (Clean)</button>
-          <button class="opt" id="sug-0" onclick="setVal('sugar', 0, true)">0 (Missed)</button>
-        </div>
-        <div class="reason-wrap" id="wrap-sugar">
-          <input type="text" id="reason-sugar" class="reason-in" placeholder="Why did you eat processed sugar? (required)" oninput="setReason('sugar', this.value)">
-        </div>
-      </div>
+<div class="card">
+<div class="card-head">
+<span class="label">No Proc Sugar</span>
+<span class="sub">4 or 0</span>
+</div>
+<div class="btn-row">
+<button class="opt" id="sug-4" onclick="setVal('sugar', 4)">4 (Clean)</button>
+<button class="opt" id="sug-0" onclick="setVal('sugar', 0, true)">0 (Missed)</button>
+</div>
+<div class="reason-wrap" id="wrap-sugar">
+<input type="text" id="reason-sugar" class="reason-in" placeholder="Why did you eat processed sugar? (required)" oninput="setReason('sugar', this.value)">
+</div>
+</div>
 
-      <div class="card">
-        <div class="card-head">
-          <span class="label">15 Min Stretch</span>
-          <span class="sub">1 pt / 15 min (7/wk cap)</span>
-        </div>
-        <div class="btn-row" id="strBtns"></div>
-        <div class="stepper" id="strExtra" style="display:none;">
-          <span class="sub">Custom pts:</span>
-          <input type="number" id="strCustom" min="0" max="15" oninput="setVal('stretch', Number(this.value))">
-        </div>
-      </div>
+<div class="card">
+<div class="card-head">
+<span class="label">15 Min Stretch</span>
+<span class="sub">1 pt / 15 min (7/wk cap)</span>
+</div>
+<div class="btn-row" id="strBtns"></div>
+<div class="stepper" id="strExtra" style="display:none;">
+<span class="sub">Custom pts:</span>
+<input type="number" id="strCustom" min="0" max="15" oninput="setVal('stretch', Number(this.value))">
+</div>
+</div>
 
-      <div class="card">
-        <div class="card-head">
-          <span class="label">Trackers</span>
-          <span class="sub">Tap to mark (x)</span>
-        </div>
-        <div class="btn-row" style="margin-bottom:10px;">
-          <button class="opt" id="tog-run" onclick="toggle('run')">Run</button>
-          <button class="opt" id="tog-strength" onclick="toggle('strength')">Strength</button>
-          <button class="opt" id="tog-wtm" onclick="toggle('wtm')">WTM</button>
-        </div>
-        <input type="text" id="sexInput" class="text-in" placeholder="Sex (optional notation)" oninput="state.sex = this.value">
-      </div>
-    </div>
+<div class="card">
+<div class="card-head">
+<span class="label">Trackers</span>
+<span class="sub">Tap to mark (x)</span>
+</div>
+<div class="btn-row" style="margin-bottom:10px;">
+<button class="opt" id="tog-run" onclick="toggle('run')">Run</button>
+<button class="opt" id="tog-strength" onclick="toggle('strength')">Strength</button>
+<button class="opt" id="tog-wtm" onclick="toggle('wtm')">WTM</button>
+</div>
+<input type="text" id="sexInput" class="text-in" placeholder="Sex (optional notation)" oninput="state.sex = this.value">
+</div>
+</div>
 
-    <!-- SCORECARD TAB -->
-    <div id="scorecardView" style="display:none;">
-      <div id="scLoading" class="loading">Refreshing scorecard...</div>
-      <div id="scContent" style="display:none;">
-        <div class="card">
-          <div class="card-head" style="margin-bottom:4px;">
-            <span class="sc-title">This Week</span>
-            <span id="scWeekLabel" class="sub"></span>
-          </div>
-          <div id="scWeekBig" class="sc-big">0 / 150</div>
-          <div id="scWeekSub" class="sub"></div>
-          <div class="bar-bg"><div id="scWeekBar" class="bar-fill" style="width:0%"></div></div>
-          <div class="sc-grid">
-            <div class="sc-box"><div class="sub">Fitness Cap</div><div id="scFitCap" class="sc-box-val">0 / 21</div></div>
-            <div class="sc-box"><div class="sub">Stretch Cap</div><div id="scStrCap" class="sc-box-val">0 / 7</div></div>
-            <div class="sc-box"><div class="sub">Run Bonus (+5)</div><div id="scRunBon" class="sc-box-val">0 / 3</div></div>
-            <div class="sc-box"><div class="sub">Strength Bonus (+5)</div><div id="scStrBon" class="sc-box-val">0 / 3</div></div>
-          </div>
-        </div>
+<!-- SCORECARD TAB -->
+<div id="scorecardView" style="display:none;">
+<div id="scLoading" class="loading">Refreshing scorecard...</div>
+<div id="scContent" style="display:none;">
+<div class="card">
+<div class="card-head" style="margin-bottom:4px;">
+<span class="sc-title">This Week</span>
+<span id="scWeekLabel" class="sub"></span>
+</div>
+<div id="scWeekBig" class="sc-big">0 / 150</div>
+<div id="scWeekSub" class="sub"></div>
+<div class="bar-bg"><div id="scWeekBar" class="bar-fill" style="width:0%"></div></div>
+<div class="sc-grid">
+<div class="sc-box"><div class="sub">Fitness Cap</div><div id="scFitCap" class="sc-box-val">0 / 21</div></div>
+<div class="sc-box"><div class="sub">Stretch Cap</div><div id="scStrCap" class="sc-box-val">0 / 7</div></div>
+<div class="sc-box"><div class="sub">Run Bonus (+5)</div><div id="scRunBon" class="sc-box-val">0 / 3</div></div>
+<div class="sc-box"><div class="sub">Strength Bonus (+5)</div><div id="scStrBon" class="sc-box-val">0 / 3</div></div>
+</div>
+</div>
 
-        <div class="card">
-          <div class="card-head" style="margin-bottom:4px;">
-            <span class="sc-title">This Month</span>
-            <span id="scMonthName" class="sub"></span>
-          </div>
-          <div id="scMonthBig" class="sc-big">—</div>
-          <div class="sub">Elapsed Month Score</div>
-          <div class="sc-grid">
-            <div class="sc-box"><div class="sub">Month Points</div><div id="scMonthPts" class="sc-box-val">0 / 600</div></div>
-            <div class="sc-box"><div class="sub">Full Month %</div><div id="scMonthFull" class="sc-box-val">0.0%</div></div>
-          </div>
-        </div>
+<div class="card">
+<div class="card-head" style="margin-bottom:4px;">
+<span class="sc-title">This Month</span>
+<span id="scMonthName" class="sub"></span>
+</div>
+<div id="scMonthBig" class="sc-big">—</div>
+<div class="sub">Elapsed Month Score</div>
+<div class="sc-grid">
+<div class="sc-box"><div class="sub">Month Points</div><div id="scMonthPts" class="sc-box-val">0 / 600</div></div>
+<div class="sc-box"><div class="sub">Full Month %</div><div id="scMonthFull" class="sc-box-val">0.0%</div></div>
+</div>
+</div>
 
-        <div class="card">
-          <div class="card-head" style="margin-bottom:4px;">
-            <span class="sc-title">2027 Year-to-Date</span>
-            <span id="scYtdWeeks" class="sub">0 / 52 wks</span>
-          </div>
-          <div id="scYtdBig" class="sc-big">—</div>
-          <div id="scYtdSub" class="sub"></div>
-          <div class="sc-grid">
-            <div class="sc-box"><div id="scQLabel" class="sub">Quarter</div><div id="scQVal" class="sc-box-val">—</div></div>
-            <div class="sc-box"><div class="sub">WTM Consistency</div><div id="scWtmVal" class="sc-box-val">—</div></div>
-            <div class="sc-box" style="grid-column: span 2;"><div class="sub">Processed Sugar</div><div id="scSugarVal" class="sc-box-val">—</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div class="card">
+<div class="card-head" style="margin-bottom:4px;">
+<span class="sc-title">2027 Year-to-Date</span>
+<span id="scYtdWeeks" class="sub">0 / 52 wks</span>
+</div>
+<div id="scYtdBig" class="sc-big">—</div>
+<div id="scYtdSub" class="sub"></div>
+<div class="sc-grid">
+<div class="sc-box"><div id="scQLabel" class="sub">Quarter</div><div id="scQVal" class="sc-box-val">—</div></div>
+<div class="sc-box"><div class="sub">WTM Consistency</div><div id="scWtmVal" class="sc-box-val">—</div></div>
+<div class="sc-box" style="grid-column: span 2;"><div class="sub">Processed Sugar</div><div id="scSugarVal" class="sc-box-val">—</div></div>
+</div>
+</div>
+</div>
+</div>
 
-  <div class="save-bar" id="saveBar" style="display:none;">
-    <button id="saveBtn" class="save-btn" onclick="submitDay()">Save Day</button>
-  </div>
+<!-- WEIGHT TAB -->
+<div id="weightView" style="display:none;">
+<div class="weight-wrap">
+<input id="weightInput" type="number" step="0.1" inputmode="decimal" class="weight-in" placeholder="Weight (lbs)" autocomplete="off" onkeydown="if(event.key==='Enter') document.getElementById('weightNotes').focus()">
+<input id="weightNotes" type="text" class="weight-notes" placeholder="Notes (optional)" autocomplete="off" onkeydown="if(event.key==='Enter') submitWeight()">
+<button id="logWeightBtn" class="save-btn" onclick="submitWeight()">Log Weight</button>
+<div id="weightStatus" class="weight-msg"></div>
+</div>
+</div>
+</div>
 
-  <div class="tab-bar" id="tabBar">
-    <div class="tab-inner">
-      <button id="tabLog" class="tab-btn active" onclick="switchTab('log')">Log</button>
-      <button id="tabScorecard" class="tab-btn" onclick="switchTab('scorecard')">Scorecard</button>
-    </div>
-  </div>
+<div class="save-bar" id="saveBar" style="display:none;">
+<button id="saveBtn" class="save-btn" onclick="submitDay()">Save Day</button>
+</div>
 
-  <script>
-    // PASTE YOUR DEPLOYED APPS SCRIPT /exec URL BELOW
-    const API_URL = 'https://script.google.com/macros/s/AKfycbx47NuyIdHCQcGlDJA9jJNaOoy59PTO9MCAUr4T8YlXcjs1oYTpJV1gjEKUV_Z-CWVAdg/exec';
+<div class="tab-bar" id="tabBar">
+<div class="tab-inner">
+<button id="tabLog" class="tab-btn active" onclick="switchTab('log')">Log</button>
+<button id="tabScorecard" class="tab-btn" onclick="switchTab('scorecard')">Scorecard</button>
+<button id="tabWeight" class="tab-btn" onclick="switchTab('weight')">Weight</button>
+</div>
+</div>
 
-    const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    const MISS_KEYS = ['noLFood', 'eightPm', 'sugar'];
-    const PIN_KEY = 'ps2027_pin';
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbx47NuyIdHCQcGlDJA9jJNaOoy59PTO9MCAUr4T8YlXcjs1oYTpJV1gjEKUV_Z-CWVAdg/exec';
 
-    let activeTab = 'log', todayStr = '', nextUnloggedStr = '';
-    let state = { dateStr:'', fitness:null, noLFood:null, eightPm:null, sugar:null, stretch:null, run:false, strength:false, sex:'', wtm:false, isLogged:false, reasons:{ noLFood:'', eightPm:'', sugar:'' } };
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MISS_KEYS = ['noLFood', 'eightPm', 'sugar'];
+const PIN_KEY = 'ps2027_pin';
 
-    const pct = v => (v === null || v === undefined || isNaN(v)) ? '—' : (v * 100).toFixed(1) + '%';
+let activeTab = 'log', todayStr = '', nextUnloggedStr = '';
+let state = { dateStr:'', fitness:null, noLFood:null, eightPm:null, sugar:null, stretch:null, run:false, strength:false, sex:'', wtm:false, isLogged:false, reasons:{ noLFood:'', eightPm:'', sugar:'' } };
 
-    async function apiGet(params) {
-      const qs = new URLSearchParams({ ...params, pin: localStorage.getItem(PIN_KEY) || '' });
-      const res = await fetch(`${API_URL}?${qs.toString()}`);
-      const json = await res.json();
-      if (!json.ok) {
-        if (json.error === 'UNAUTHORIZED') handleUnauthorized();
-        throw new Error(json.error || 'Request failed');
-      }
-      return json.data;
-    }
+const pct = v => (v === null || v === undefined || isNaN(v)) ? '—' : (v * 100).toFixed(1) + '%';
 
-    async function apiPost(body) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...body, pin: localStorage.getItem(PIN_KEY) || '' })
-      });
-      const json = await res.json();
-      if (!json.ok) {
-        if (json.error === 'UNAUTHORIZED') handleUnauthorized();
-        throw new Error(json.error || 'Save failed');
-      }
-      return json.data;
-    }
+async function apiGet(params) {
+const qs = new URLSearchParams({ ...params, pin: localStorage.getItem(PIN_KEY) || '' });
+const res = await fetch(`${API_URL}?${qs.toString()}`);
+const json = await res.json();
+if (!json.ok) {
+if (json.error === 'UNAUTHORIZED') handleUnauthorized();
+throw new Error(json.error || 'Request failed');
+}
+return json.data;
+}
 
-    function handleUnauthorized() {
-      localStorage.removeItem(PIN_KEY);
-      document.getElementById('loading').style.display = 'none';
-      document.getElementById('logView').style.display = 'none';
-      document.getElementById('scorecardView').style.display = 'none';
-      document.getElementById('saveBar').style.display = 'none';
-      document.getElementById('tabBar').style.display = 'none';
-      document.getElementById('pinScreen').style.display = 'block';
-    }
+async function apiPost(body) {
+const res = await fetch(API_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({ ...body, pin: localStorage.getItem(PIN_KEY) || '' })
+});
+const json = await res.json();
+if (!json.ok) {
+if (json.error === 'UNAUTHORIZED') handleUnauthorized();
+throw new Error(json.error || 'Save failed');
+}
+return json.data;
+}
 
-    async function unlock() {
-      const pin = document.getElementById('pinInput').value.trim();
-      if (!pin) return;
-      const btn = document.getElementById('unlockBtn');
-      btn.disabled = true; btn.textContent = 'Checking...';
-      document.getElementById('pinErr').textContent = '';
-      localStorage.setItem(PIN_KEY, pin);
-      try {
-        const data = await apiGet({ action: 'init' });
-        document.getElementById('pinScreen').style.display = 'none';
-        document.getElementById('tabBar').style.display = 'flex';
-        applyRes(data);
-      } catch (e) {
-        document.getElementById('pinErr').textContent = e.message === 'UNAUTHORIZED' ? 'Incorrect PIN.' : e.message;
-      } finally {
-        btn.disabled = false; btn.textContent = 'Unlock';
-      }
-    }
+function handleUnauthorized() {
+localStorage.removeItem(PIN_KEY);
+activeTab = 'log';
+document.getElementById('tabLog').className = 'tab-btn active';
+document.getElementById('tabScorecard').className = 'tab-btn';
+document.getElementById('tabWeight').className = 'tab-btn';
+document.getElementById('loading').style.display = 'none';
+document.getElementById('logView').style.display = 'none';
+document.getElementById('scorecardView').style.display = 'none';
+document.getElementById('weightView').style.display = 'none';
+document.getElementById('saveBar').style.display = 'none';
+document.getElementById('tabBar').style.display = 'none';
+document.getElementById('pinScreen').style.display = 'block';
+}
 
-    function initButtons() {
-      const f = document.getElementById('fitBtns');
-      [0,1,2,3,4,5].forEach(n => f.innerHTML += `<button class="opt" id="fit-${n}" onclick="setVal('fitness',${n})">${n}</button>`);
-      f.innerHTML += `<button class="opt" id="fit-plus" onclick="openCustom('fit')">6+</button>`;
-      const s = document.getElementById('strBtns');
-      [0,1,2,3].forEach(n => s.innerHTML += `<button class="opt" id="str-${n}" onclick="setVal('stretch',${n})">${n}</button>`);
-      s.innerHTML += `<button class="opt" id="str-plus" onclick="openCustom('str')">4+</button>`;
-    }
+async function unlock() {
+const pin = document.getElementById('pinInput').value.trim();
+if (!pin) return;
+const btn = document.getElementById('unlockBtn');
+btn.disabled = true; btn.textContent = 'Checking...';
+document.getElementById('pinErr').textContent = '';
+localStorage.setItem(PIN_KEY, pin);
+try {
+const data = await apiGet({ action: 'init' });
+document.getElementById('pinScreen').style.display = 'none';
+document.getElementById('tabBar').style.display = 'flex';
+applyRes(data);
+} catch (e) {
+document.getElementById('pinErr').textContent = e.message === 'UNAUTHORIZED' ? 'Incorrect PIN.' : e.message;
+} finally {
+btn.disabled = false; btn.textContent = 'Unlock';
+}
+}
 
-    async function switchTab(t) {
-      activeTab = t;
-      document.getElementById('tabLog').className = 'tab-btn' + (t === 'log' ? ' active' : '');
-      document.getElementById('tabScorecard').className = 'tab-btn' + (t === 'scorecard' ? ' active' : '');
-      document.getElementById('logView').style.display = t === 'log' ? 'block' : 'none';
-      document.getElementById('saveBar').style.display = t === 'log' ? 'block' : 'none';
-      document.getElementById('scorecardView').style.display = t === 'scorecard' ? 'block' : 'none';
-      if (t === 'scorecard') {
-        document.getElementById('scLoading').style.display = 'block';
-        document.getElementById('scContent').style.display = 'none';
-        try { renderScorecard(await apiGet({ action: 'scorecard' })); }
-        catch (e) { showToast(e.message, true); }
-      }
-    }
+function initButtons() {
+const f = document.getElementById('fitBtns');
+[0,1,2,3,4,5].forEach(n => f.innerHTML += `<button class="opt" id="fit-${n}" onclick="setVal('fitness',${n})">${n}</button>`);
+f.innerHTML += `<button class="opt" id="fit-plus" onclick="openCustom('fit')">6+</button>`;
+const s = document.getElementById('strBtns');
+[0,1,2,3].forEach(n => s.innerHTML += `<button class="opt" id="str-${n}" onclick="setVal('stretch',${n})">${n}</button>`);
+s.innerHTML += `<button class="opt" id="str-plus" onclick="openCustom('str')">4+</button>`;
+}
 
-    function renderScorecard(sc) {
-      document.getElementById('scLoading').style.display = 'none';
-      document.getElementById('scContent').style.display = 'block';
-      document.getElementById('scWeekLabel').textContent = sc.week.label;
-      document.getElementById('scWeekBig').textContent = `${sc.week.earned} / ${sc.week.max}`;
-      document.getElementById('scWeekSub').textContent = `${pct(sc.week.pct)} · ${sc.week.loggedDays}/7 days logged`;
-      document.getElementById('scWeekBar').style.width = `${Math.min(100, sc.week.pct * 100)}%`;
-      document.getElementById('scFitCap').textContent = `${sc.week.fitCap} / 21${sc.week.fitRaw > 21 ? ` (${sc.week.fitRaw} raw)` : ''}`;
-      document.getElementById('scStrCap').textContent = `${sc.week.strCap} / 7${sc.week.strRaw > 7 ? ` (${sc.week.strRaw} raw)` : ''}`;
-      document.getElementById('scRunBon').innerHTML = sc.week.runBonus ? `<span class="hit">${sc.week.runCnt}/3 · +5</span>` : `${sc.week.runCnt} / 3`;
-      document.getElementById('scStrBon').innerHTML = sc.week.strBonus ? `<span class="hit">${sc.week.strCnt}/3 · +5</span>` : `${sc.week.strCnt} / 3`;
+async function switchTab(t) {
+activeTab = t;
+document.getElementById('tabLog').className = 'tab-btn' + (t === 'log' ? ' active' : '');
+document.getElementById('tabScorecard').className = 'tab-btn' + (t === 'scorecard' ? ' active' : '');
+document.getElementById('tabWeight').className = 'tab-btn' + (t === 'weight' ? ' active' : '');
+document.getElementById('logView').style.display = t === 'log' ? 'block' : 'none';
+document.getElementById('saveBar').style.display = t === 'log' ? 'block' : 'none';
+document.getElementById('scorecardView').style.display = t === 'scorecard' ? 'block' : 'none';
+document.getElementById('weightView').style.display = t === 'weight' ? 'block' : 'none';
+if (t === 'scorecard') {
+document.getElementById('scLoading').style.display = 'block';
+document.getElementById('scContent').style.display = 'none';
+try { renderScorecard(await apiGet({ action: 'scorecard' })); }
+catch (e) { showToast(e.message, true); }
+}
+if (t === 'weight') {
+document.getElementById('weightStatus').textContent = '';
+setTimeout(() => document.getElementById('weightInput').focus(), 50);
+}
+}
 
-      document.getElementById('scMonthName').textContent = `${sc.month.name} (${sc.month.loggedDays}/${sc.month.totalDays}d)`;
-      document.getElementById('scMonthBig').textContent = pct(sc.month.elapsedPct);
-      document.getElementById('scMonthPts').textContent = `${sc.month.earned} / ${sc.month.max}`;
-      document.getElementById('scMonthFull').textContent = pct(sc.month.monthPct);
+function renderScorecard(sc) {
+document.getElementById('scLoading').style.display = 'none';
+document.getElementById('scContent').style.display = 'block';
+document.getElementById('scWeekLabel').textContent = sc.week.label;
+document.getElementById('scWeekBig').textContent = `${sc.week.earned} / ${sc.week.max}`;
+document.getElementById('scWeekSub').textContent = `${pct(sc.week.pct)} · ${sc.week.loggedDays}/7 days logged`;
+document.getElementById('scWeekBar').style.width = `${Math.min(100, sc.week.pct * 100)}%`;
+document.getElementById('scFitCap').textContent = `${sc.week.fitCap} / 21${sc.week.fitRaw > 21 ? ` (${sc.week.fitRaw} raw)` : ''}`;
+document.getElementById('scStrCap').textContent = `${sc.week.strCap} / 7${sc.week.strRaw > 7 ? ` (${sc.week.strRaw} raw)` : ''}`;
+document.getElementById('scRunBon').innerHTML = sc.week.runBonus ? `<span class="hit">${sc.week.runCnt}/3 · +5</span>` : `${sc.week.runCnt} / 3`;
+document.getElementById('scStrBon').innerHTML = sc.week.strBonus ? `<span class="hit">${sc.week.strCnt}/3 · +5</span>` : `${sc.week.strCnt} / 3`;
 
-      document.getElementById('scYtdWeeks').textContent = `${sc.year.elapsedWeeks} / 52 wks`;
-      document.getElementById('scYtdBig').textContent = pct(sc.year.ytdPct);
-      document.getElementById('scYtdSub').textContent = `${sc.year.ytdEarned} / ${sc.year.ytdAvail} elapsed pts`;
-      document.getElementById('scQLabel').textContent = `${sc.year.quarterLabel} Score`;
-      document.getElementById('scQVal').textContent = pct(sc.year.quarterPct);
-      document.getElementById('scWtmVal').textContent = `${pct(sc.year.wtmPct)} (${sc.year.wtmCount})`;
-      document.getElementById('scSugarVal').textContent = `${pct(sc.year.sugarCleanPct)} Clean · ${sc.year.sugarClean} clean / ${sc.year.sugarMissed} missed`;
-    }
+document.getElementById('scMonthName').textContent = `${sc.month.name} (${sc.month.loggedDays}/${sc.month.totalDays}d)`;
+document.getElementById('scMonthBig').textContent = pct(sc.month.elapsedPct);
+document.getElementById('scMonthPts').textContent = `${sc.month.earned} / ${sc.month.max}`;
+document.getElementById('scMonthFull').textContent = pct(sc.month.monthPct);
 
-    function openCustom(type) {
-      const isFit = type === 'fit';
-      document.getElementById(isFit ? 'fitExtra' : 'strExtra').style.display = 'flex';
-      const inp = document.getElementById(isFit ? 'fitCustom' : 'strCustom');
-      const min = isFit ? 6 : 4;
-      const cur = isFit ? state.fitness : state.stretch;
-      inp.value = (cur && cur >= min) ? cur : min;
-      setVal(isFit ? 'fitness' : 'stretch', Number(inp.value));
-      inp.focus();
-    }
+document.getElementById('scYtdWeeks').textContent = `${sc.year.elapsedWeeks} / 52 wks`;
+document.getElementById('scYtdBig').textContent = pct(sc.year.ytdPct);
+document.getElementById('scYtdSub').textContent = `${sc.year.ytdEarned} / ${sc.year.ytdAvail} elapsed pts`;
+document.getElementById('scQLabel').textContent = `${sc.year.quarterLabel} Score`;
+document.getElementById('scQVal').textContent = pct(sc.year.quarterPct);
+document.getElementById('scWtmVal').textContent = `${pct(sc.year.wtmPct)} (${sc.year.wtmCount})`;
+document.getElementById('scSugarVal').textContent = `${pct(sc.year.sugarCleanPct)} Clean · ${sc.year.sugarClean} clean / ${sc.year.sugarMissed} missed`;
+}
 
-    function setVal(key, val, focusReason) {
-      state[key] = val;
-      if (key === 'fitness' && val <= 5) document.getElementById('fitExtra').style.display = 'none';
-      if (key === 'stretch' && val <= 3) document.getElementById('strExtra').style.display = 'none';
-      render();
-      if (focusReason && val === 0) {
-        const box = document.getElementById(`reason-${key}`);
-        if (box) box.focus();
-      }
-    }
+function openCustom(type) {
+const isFit = type === 'fit';
+document.getElementById(isFit ? 'fitExtra' : 'strExtra').style.display = 'flex';
+const inp = document.getElementById(isFit ? 'fitCustom' : 'strCustom');
+const min = isFit ? 6 : 4;
+const cur = isFit ? state.fitness : state.stretch;
+inp.value = (cur && cur >= min) ? cur : min;
+setVal(isFit ? 'fitness' : 'stretch', Number(inp.value));
+inp.focus();
+}
 
-    function setReason(key, val) {
-      state.reasons[key] = val;
-      document.getElementById(`reason-${key}`).classList.remove('err');
-    }
+function setVal(key, val, focusReason) {
+state[key] = val;
+if (key === 'fitness' && val <= 5) document.getElementById('fitExtra').style.display = 'none';
+if (key === 'stretch' && val <= 3) document.getElementById('strExtra').style.display = 'none';
+render();
+if (focusReason && val === 0) {
+const box = document.getElementById(`reason-${key}`);
+if (box) box.focus();
+}
+}
 
-    function toggle(key) { state[key] = !state[key]; render(); }
+function setReason(key, val) {
+state.reasons[key] = val;
+document.getElementById(`reason-${key}`).classList.remove('err');
+}
 
-    function render() {
-      const [y, m, d] = state.dateStr.split('-').map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d));
-      document.getElementById('dow').textContent = DAYS[dt.getUTCDay()];
-      document.getElementById('fullDate').textContent = `${MONTHS[dt.getUTCMonth()]} ${d}, ${y}`;
-      document.getElementById('datePicker').value = state.dateStr;
+function toggle(key) { state[key] = !state[key]; render(); }
 
-      const pill = document.getElementById('statusPill');
-      if (state.isLogged) { pill.textContent = 'LOGGED'; pill.className = 'pill pill-logged'; }
-      else if (state.dateStr < todayStr) { pill.textContent = 'CATCHING UP'; pill.className = 'pill pill-catchup'; }
-      else if (state.dateStr === todayStr) { pill.textContent = 'TODAY'; pill.className = 'pill pill-today'; }
-      else { pill.textContent = 'UPCOMING'; pill.className = 'pill pill-logged'; }
+function render() {
+const [y, m, d] = state.dateStr.split('-').map(Number);
+const dt = new Date(Date.UTC(y, m - 1, d));
+document.getElementById('dow').textContent = DAYS[dt.getUTCDay()];
+document.getElementById('fullDate').textContent = `${MONTHS[dt.getUTCMonth()]} ${d}, ${y}`;
+document.getElementById('datePicker').value = state.dateStr;
 
-      document.getElementById('jumpBtn').style.display = (nextUnloggedStr && state.dateStr !== nextUnloggedStr) ? 'inline-block' : 'none';
+const pill = document.getElementById('statusPill');
+if (state.isLogged) { pill.textContent = 'LOGGED'; pill.className = 'pill pill-logged'; }
+else if (state.dateStr < todayStr) { pill.textContent = 'CATCHING UP'; pill.className = 'pill pill-catchup'; }
+else if (state.dateStr === todayStr) { pill.textContent = 'TODAY'; pill.className = 'pill pill-today'; }
+else { pill.textContent = 'UPCOMING'; pill.className = 'pill pill-logged'; }
 
-      [0,1,2,3,4,5].forEach(n => document.getElementById(`fit-${n}`).className = 'opt' + (state.fitness === n ? (n === 0 ? ' active-zero' : ' active') : ''));
-      document.getElementById('fit-plus').className = 'opt' + (state.fitness !== null && state.fitness >= 6 ? ' active' : '');
-      document.getElementById('fitExtra').style.display = (state.fitness !== null && state.fitness >= 6) ? 'flex' : 'none';
-      if (state.fitness >= 6) document.getElementById('fitCustom').value = state.fitness;
+document.getElementById('jumpBtn').style.display = (nextUnloggedStr && state.dateStr !== nextUnloggedStr) ? 'inline-block' : 'none';
 
-      document.getElementById('lfood-6').className = 'opt' + (state.noLFood === 6 ? ' active' : '');
-      document.getElementById('lfood-0').className = 'opt' + (state.noLFood === 0 ? ' active-zero' : '');
-      document.getElementById('pm-6').className = 'opt' + (state.eightPm === 6 ? ' active' : '');
-      document.getElementById('pm-0').className = 'opt' + (state.eightPm === 0 ? ' active-zero' : '');
-      document.getElementById('sug-4').className = 'opt' + (state.sugar === 4 ? ' active' : '');
-      document.getElementById('sug-0').className = 'opt' + (state.sugar === 0 ? ' active-zero' : '');
+[0,1,2,3,4,5].forEach(n => document.getElementById(`fit-${n}`).className = 'opt' + (state.fitness === n ? (n === 0 ? ' active-zero' : ' active') : ''));
+document.getElementById('fit-plus').className = 'opt' + (state.fitness !== null && state.fitness >= 6 ? ' active' : '');
+document.getElementById('fitExtra').style.display = (state.fitness !== null && state.fitness >= 6) ? 'flex' : 'none';
+if (state.fitness >= 6) document.getElementById('fitCustom').value = state.fitness;
 
-      MISS_KEYS.forEach(k => {
-        const show = state[k] === 0;
-        document.getElementById(`wrap-${k}`).style.display = show ? 'block' : 'none';
-        const inp = document.getElementById(`reason-${k}`);
-        if (inp.value !== (state.reasons[k] || '')) inp.value = state.reasons[k] || '';
-      });
+document.getElementById('lfood-6').className = 'opt' + (state.noLFood === 6 ? ' active' : '');
+document.getElementById('lfood-0').className = 'opt' + (state.noLFood === 0 ? ' active-zero' : '');
+document.getElementById('pm-6').className = 'opt' + (state.eightPm === 6 ? ' active' : '');
+document.getElementById('pm-0').className = 'opt' + (state.eightPm === 0 ? ' active-zero' : '');
+document.getElementById('sug-4').className = 'opt' + (state.sugar === 4 ? ' active' : '');
+document.getElementById('sug-0').className = 'opt' + (state.sugar === 0 ? ' active-zero' : '');
 
-      [0,1,2,3].forEach(n => document.getElementById(`str-${n}`).className = 'opt' + (state.stretch === n ? (n === 0 ? ' active-zero' : ' active') : ''));
-      document.getElementById('str-plus').className = 'opt' + (state.stretch !== null && state.stretch >= 4 ? ' active' : '');
-      document.getElementById('strExtra').style.display = (state.stretch !== null && state.stretch >= 4) ? 'flex' : 'none';
-      if (state.stretch >= 4) document.getElementById('strCustom').value = state.stretch;
+MISS_KEYS.forEach(k => {
+const show = state[k] === 0;
+document.getElementById(`wrap-${k}`).style.display = show ? 'block' : 'none';
+const inp = document.getElementById(`reason-${k}`);
+if (inp.value !== (state.reasons[k] || '')) inp.value = state.reasons[k] || '';
+});
 
-      document.getElementById('tog-run').className = 'opt' + (state.run ? ' active' : '');
-      document.getElementById('tog-strength').className = 'opt' + (state.strength ? ' active' : '');
-      document.getElementById('tog-wtm').className = 'opt' + (state.wtm ? ' active' : '');
-      document.getElementById('sexInput').value = state.sex || '';
+[0,1,2,3].forEach(n => document.getElementById(`str-${n}`).className = 'opt' + (state.stretch === n ? (n === 0 ? ' active-zero' : ' active') : ''));
+document.getElementById('str-plus').className = 'opt' + (state.stretch !== null && state.stretch >= 4 ? ' active' : '');
+document.getElementById('strExtra').style.display = (state.stretch !== null && state.stretch >= 4) ? 'flex' : 'none';
+if (state.stretch >= 4) document.getElementById('strCustom').value = state.stretch;
 
-      const tot = (state.fitness || 0) + (state.noLFood || 0) + (state.eightPm || 0) + (state.sugar || 0) + (state.stretch || 0);
-      document.getElementById('saveBtn').textContent = `Save Day · ${tot} pts`;
-    }
+document.getElementById('tog-run').className = 'opt' + (state.run ? ' active' : '');
+document.getElementById('tog-strength').className = 'opt' + (state.strength ? ' active' : '');
+document.getElementById('tog-wtm').className = 'opt' + (state.wtm ? ' active' : '');
+document.getElementById('sexInput').value = state.sex || '';
 
-    function applyRes(res) {
-      todayStr = res.todayStr;
-      nextUnloggedStr = res.nextUnloggedStr;
-      state = res.data;
-      if (!state.reasons) state.reasons = { noLFood: '', eightPm: '', sugar: '' };
-      document.getElementById('loading').style.display = 'none';
-      document.getElementById('tabBar').style.display = 'flex';
-      if (activeTab === 'log') {
-        document.getElementById('logView').style.display = 'block';
-        document.getElementById('saveBar').style.display = 'block';
-      }
-      render();
-    }
+const tot = (state.fitness || 0) + (state.noLFood || 0) + (state.eightPm || 0) + (state.sugar || 0) + (state.stretch || 0);
+document.getElementById('saveBtn').textContent = `Save Day · ${tot} pts`;
+}
 
-    function shiftDate(delta) {
-      const [y, m, d] = state.dateStr.split('-').map(Number);
-      const str = new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10);
-      if (str >= '2027-01-04' && str <= '2028-01-02') loadDate(str);
-    }
+function applyRes(res) {
+todayStr = res.todayStr;
+nextUnloggedStr = res.nextUnloggedStr;
+state = res.data;
+if (!state.reasons) state.reasons = { noLFood: '', eightPm: '', sugar: '' };
+document.getElementById('loading').style.display = 'none';
+document.getElementById('tabBar').style.display = 'flex';
+if (activeTab === 'log') {
+document.getElementById('logView').style.display = 'block';
+document.getElementById('saveBar').style.display = 'block';
+}
+render();
+}
 
-    async function loadDate(dateStr) {
-      if (!dateStr) return;
-      document.getElementById('saveBtn').disabled = true;
-      try { applyRes(await apiGet({ action: 'date', date: dateStr })); }
-      catch (e) { showToast(e.message, true); }
-      finally { document.getElementById('saveBtn').disabled = false; }
-    }
+function shiftDate(delta) {
+const [y, m, d] = state.dateStr.split('-').map(Number);
+const str = new Date(Date.UTC(y, m - 1, d + delta)).toISOString().slice(0, 10);
+if (str >= '2027-01-04' && str <= '2028-01-02') loadDate(str);
+}
 
-    async function submitDay() {
-      for (const k of MISS_KEYS) {
-        if (state[k] === 0 && !String(state.reasons[k] || '').trim()) {
-          const inp = document.getElementById(`reason-${k}`);
-          inp.classList.add('err');
-          inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          inp.focus();
-          showToast('Add a reason for each 0 before saving.', true);
-          return;
-        }
-      }
+async function loadDate(dateStr) {
+if (!dateStr) return;
+document.getElementById('saveBtn').disabled = true;
+try { applyRes(await apiGet({ action: 'date', date: dateStr })); }
+catch (e) { showToast(e.message, true); }
+finally { document.getElementById('saveBtn').disabled = false; }
+}
 
-      const btn = document.getElementById('saveBtn');
-      btn.disabled = true; btn.textContent = 'Saving...';
-      try {
-        const res = await apiPost({ action: 'save', payload: state });
-        showToast(res.nextData.dateStr !== res.savedDate ? `Saved ${res.savedDate} → Next unlogged` : `Saved ${res.savedDate}!`);
-        todayStr = res.todayStr;
-        nextUnloggedStr = res.nextUnloggedStr;
-        state = res.nextData;
-        if (!state.reasons) state.reasons = { noLFood: '', eightPm: '', sugar: '' };
-        render();
-      } catch (e) {
-        showToast(e.message, true);
-      } finally {
-        btn.disabled = false;
-        render();
-      }
-    }
+async function submitDay() {
+for (const k of MISS_KEYS) {
+if (state[k] === 0 && !String(state.reasons[k] || '').trim()) {
+const inp = document.getElementById(`reason-${k}`);
+inp.classList.add('err');
+inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+inp.focus();
+showToast('Add a reason for each 0 before saving.', true);
+return;
+}
+}
 
-    function showToast(msg, isErr) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = 'toast' + (isErr ? ' err' : '');
-      t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 2600);
-    }
+const btn = document.getElementById('saveBtn');
+btn.disabled = true; btn.textContent = 'Saving...';
+try {
+const res = await apiPost({ action: 'save', payload: state });
+showToast(res.nextData.dateStr !== res.savedDate ? `Saved ${res.savedDate} → Next unlogged` : `Saved ${res.savedDate}!`);
+todayStr = res.todayStr;
+nextUnloggedStr = res.nextUnloggedStr;
+state = res.nextData;
+if (!state.reasons) state.reasons = { noLFood: '', eightPm: '', sugar: '' };
+render();
+} catch (e) {
+showToast(e.message, true);
+} finally {
+btn.disabled = false;
+render();
+}
+}
 
-    // Boot
-    initButtons();
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-    (async () => {
-      if (!localStorage.getItem(PIN_KEY)) {
-        document.getElementById('pinScreen').style.display = 'block';
-      } else {
-        document.getElementById('loading').style.display = 'block';
-        try { applyRes(await apiGet({ action: 'init' })); }
-        catch (e) { if (e.message !== 'UNAUTHORIZED') showToast(e.message, true); }
-      }
-    })();
-  </script>
+async function submitWeight() {
+const wEl = document.getElementById('weightInput');
+const nEl = document.getElementById('weightNotes');
+const btn = document.getElementById('logWeightBtn');
+const statusEl = document.getElementById('weightStatus');
+const w = wEl.value.trim();
+
+if (!w || isNaN(Number(w)) || Number(w) <= 0) {
+statusEl.textContent = 'Enter a valid weight.';
+statusEl.className = 'weight-msg err';
+wEl.focus();
+return;
+}
+
+btn.disabled = true;
+btn.textContent = 'Saving...';
+statusEl.textContent = '';
+statusEl.className = 'weight-msg';
+
+try {
+const data = await apiPost({
+action: 'logWeight',
+payload: { weight: Number(w), notes: nEl.value.trim() }
+});
+wEl.value = '';
+nEl.value = '';
+statusEl.textContent = `Logged ${data.weight} lbs · ${data.time}`;
+statusEl.className = 'weight-msg ok';
+showToast(`Logged ${data.weight} lbs!`);
+} catch (e) {
+statusEl.textContent = e.message;
+statusEl.className = 'weight-msg err';
+if (e.message !== 'UNAUTHORIZED') showToast(e.message, true);
+} finally {
+btn.disabled = false;
+btn.textContent = 'Log Weight';
+}
+}
+
+function showToast(msg, isErr) {
+const t = document.getElementById('toast');
+t.textContent = msg;
+t.className = 'toast' + (isErr ? ' err' : '');
+t.style.display = 'block';
+setTimeout(() => t.style.display = 'none', 2600);
+}
+
+// Boot
+initButtons();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+(async () => {
+if (!localStorage.getItem(PIN_KEY)) {
+document.getElementById('pinScreen').style.display = 'block';
+} else {
+document.getElementById('loading').style.display = 'block';
+try { applyRes(await apiGet({ action: 'init' })); }
+catch (e) { if (e.message !== 'UNAUTHORIZED') showToast(e.message, true); }
+}
+})();
+</script>
 </body>
 </html>
