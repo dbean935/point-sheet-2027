@@ -102,20 +102,40 @@ background: #0f172a; color: var(--text); border: 1px solid var(--border); font-s
 .hit { color: #2dd4bf; }
 
 /* Weight Tab */
-.weight-wrap { max-width: 360px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 14px; }
+.weight-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
 .weight-in {
-width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--border);
-background: var(--card); color: var(--text); font-size: 28px; font-weight: 700;
+width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
+background: var(--card); color: var(--text); font-size: 26px; font-weight: 700;
 text-align: center; outline: none;
 }
 .weight-notes {
-width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
-background: var(--card); color: var(--text); font-size: 16px; outline: none;
+width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+background: var(--card); color: var(--text); font-size: 15px; outline: none;
 }
 .weight-in:focus, .weight-notes:focus { border-color: var(--accent); }
-.weight-msg { text-align: center; font-size: 14px; min-height: 20px; color: var(--muted); }
+.weight-msg { text-align: center; font-size: 13px; min-height: 18px; color: var(--muted); }
 .weight-msg.ok { color: #2dd4bf; }
 .weight-msg.err { color: #f87171; }
+.weight-avg-card {
+background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+}
+.weight-delta { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; }
+.weight-delta.down { color: #2dd4bf; }
+.weight-delta.up { color: var(--amber); }
+.weight-avg-val { font-size: 20px; font-weight: 800; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.weight-list-card {
+background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+padding: 12px 14px;
+}
+.weight-row {
+display: flex; justify-content: space-between; align-items: center; gap: 8px;
+padding: 7px 0; border-top: 1px solid #33415588; font-size: 13.5px;
+}
+.weight-row:first-child { border-top: none; padding-top: 2px; }
+.weight-row:last-child { padding-bottom: 2px; }
+.weight-row-dt { color: #cbd5e1; white-space: nowrap; }
+.weight-row-val { font-weight: 700; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 .save-bar {
 position: fixed; left: 0; right: 0; bottom: 58px;
@@ -316,6 +336,19 @@ padding: 10px 18px; border-radius: 999px; display: none; z-index: 99;
 <input id="weightNotes" type="text" class="weight-notes" placeholder="Notes (optional)" autocomplete="off" onkeydown="if(event.key==='Enter') submitWeight()">
 <button id="logWeightBtn" class="save-btn" onclick="submitWeight()">Log Weight</button>
 <div id="weightStatus" class="weight-msg"></div>
+
+<div class="weight-avg-card">
+<div>
+<div class="sub">7-Day Avg <span id="weightAvgMeta"></span></div>
+<div id="weightDelta" class="weight-delta"></div>
+</div>
+<span id="weightAvgVal" class="weight-avg-val">—</span>
+</div>
+
+<div class="weight-list-card">
+<div class="sc-title" style="margin-bottom:8px;">Last 10 Logs</div>
+<div id="weightList"><div class="sub">Loading...</div></div>
+</div>
 </div>
 </div>
 </div>
@@ -339,6 +372,7 @@ const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Satur
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MISS_KEYS = ['noLFood', 'eightPm', 'sugar'];
 const PIN_KEY = 'ps2027_pin';
+const WEIGHT_CACHE_KEY = 'ps2027_weight_cache';
 
 let activeTab = 'log', todayStr = '', nextUnloggedStr = '';
 let state = { dateStr:'', fitness:null, noLFood:null, eightPm:null, sugar:null, stretch:null, run:false, strength:false, sex:'', wtm:false, isLogged:false, reasons:{ noLFood:'', eightPm:'', sugar:'' } };
@@ -430,7 +464,90 @@ catch (e) { showToast(e.message, true); }
 }
 if (t === 'weight') {
 document.getElementById('weightStatus').textContent = '';
-setTimeout(() => document.getElementById('weightInput').focus(), 50);
+loadWeightSummary();
+}
+}
+
+function renderWeightSummary(data) {
+const avgVal = document.getElementById('weightAvgVal');
+const avgMeta = document.getElementById('weightAvgMeta');
+const deltaEl = document.getElementById('weightDelta');
+const listEl = document.getElementById('weightList');
+
+if (!data || data.avg7 === null || data.avg7 === undefined) {
+avgVal.textContent = '—';
+avgMeta.textContent = '';
+deltaEl.textContent = '';
+deltaEl.className = 'weight-delta';
+} else {
+avgVal.textContent = `${Number(data.avg7).toFixed(1)} lbs`;
+avgMeta.textContent = data.avg7Days ? `(${data.avg7Days}/7d)` : '';
+
+if (data.delta7 === null || data.delta7 === undefined || data.prevAvg7 === null || data.prevAvg7 === undefined) {
+deltaEl.textContent = 'No prior 7d logs for trend yet';
+deltaEl.className = 'weight-delta';
+} else {
+const raw = Math.round(Number(data.delta7) * 10) / 10;
+const d = raw === 0 ? 0 : raw;
+const sign = d > 0 ? '+' : '';
+const arrow = d > 0 ? '▲ ' : d < 0 ? '▼ ' : '';
+const prevTxt = `${Number(data.prevAvg7).toFixed(1)}${data.prevAvg7Days ? ` · ${data.prevAvg7Days}/7d` : ''}`;
+deltaEl.textContent = `${arrow}${sign}${d.toFixed(1)} lbs vs prior 7d (${prevTxt})`;
+deltaEl.className = 'weight-delta' + (d < 0 ? ' down' : d > 0 ? ' up' : '');
+}
+}
+
+listEl.innerHTML = '';
+const rows = (data && data.recent) ? data.recent : [];
+if (!rows.length) {
+const empty = document.createElement('div');
+empty.className = 'sub';
+empty.textContent = 'No logs yet.';
+listEl.appendChild(empty);
+return;
+}
+
+rows.forEach(r => {
+const row = document.createElement('div');
+row.className = 'weight-row';
+
+const dt = document.createElement('span');
+dt.className = 'weight-row-dt';
+dt.textContent = `${r.date} ${r.dow}${r.time ? ' ' + r.time : ''}`;
+
+const val = document.createElement('span');
+val.className = 'weight-row-val';
+val.textContent = `${Number(r.weight).toFixed(1)} lbs`;
+
+row.appendChild(dt);
+row.appendChild(val);
+listEl.appendChild(row);
+});
+}
+
+async function loadWeightSummary() {
+let hasCache = false;
+try {
+const cached = JSON.parse(localStorage.getItem(WEIGHT_CACHE_KEY) || 'null');
+if (cached) {
+renderWeightSummary(cached);
+hasCache = true;
+}
+} catch (_) {}
+
+if (!hasCache) {
+document.getElementById('weightList').innerHTML = '<div class="sub">Loading...</div>';
+}
+
+try {
+const data = await apiGet({ action: 'weight' });
+try { localStorage.setItem(WEIGHT_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+renderWeightSummary(data);
+} catch (e) {
+if (!hasCache && e.message !== 'UNAUTHORIZED') {
+document.getElementById('weightList').innerHTML = '<div class="sub">Could not load history.</div>';
+}
+if (e.message !== 'UNAUTHORIZED') showToast(e.message, true);
 }
 }
 
@@ -621,9 +738,19 @@ payload: { weight: Number(w), notes: nEl.value.trim() }
 });
 wEl.value = '';
 nEl.value = '';
-statusEl.textContent = `Logged ${data.weight} lbs · ${data.time}`;
+const summary = {
+avg7: data.avg7,
+avg7Days: data.avg7Days,
+prevAvg7: data.prevAvg7,
+prevAvg7Days: data.prevAvg7Days,
+delta7: data.delta7,
+recent: data.recent
+};
+try { localStorage.setItem(WEIGHT_CACHE_KEY, JSON.stringify(summary)); } catch (_) {}
+renderWeightSummary(summary);
+statusEl.textContent = `Logged ${Number(data.weight).toFixed(1)} lbs · ${data.time}`;
 statusEl.className = 'weight-msg ok';
-showToast(`Logged ${data.weight} lbs!`);
+showToast(`Logged ${Number(data.weight).toFixed(1)} lbs!`);
 } catch (e) {
 statusEl.textContent = e.message;
 statusEl.className = 'weight-msg err';
