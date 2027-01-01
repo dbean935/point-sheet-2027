@@ -159,6 +159,31 @@ font-size: 14px; font-weight: 700; cursor: pointer;
 }
 .tab-btn.active { color: var(--accent); border-top: 2px solid var(--accent); }
 
+/* Post-save Ramblings Popup */
+.modal-backdrop {
+position: fixed; inset: 0; background: #020617cc;
+display: none; align-items: center; justify-content: center;
+padding: 20px; z-index: 90;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+width: 100%; max-width: 340px;
+background: var(--card); border: 1px solid #2dd4bf55;
+border-radius: 16px; padding: 20px; text-align: center;
+}
+.modal-title { font-size: 22px; font-weight: 800; color: var(--text); margin: 0 0 16px; }
+.modal-actions { display: flex; flex-direction: column; gap: 8px; }
+.modal-link {
+display: block; width: 100%; padding: 13px; border-radius: 12px;
+background: var(--accent); color: #0f172a; text-decoration: none;
+font-size: 15px; font-weight: 800;
+}
+.modal-dismiss {
+width: 100%; padding: 12px; border-radius: 12px;
+background: #0f172a; color: var(--muted); border: 1px solid var(--border);
+font-size: 15px; font-weight: 700; cursor: pointer;
+}
+
 .toast {
 position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
 background: #10b981; color: #052e16; font-weight: 700; font-size: 14px;
@@ -365,8 +390,20 @@ padding: 10px 18px; border-radius: 999px; display: none; z-index: 99;
 </div>
 </div>
 
+<!-- POST-SAVE RAMBLINGS POPUP -->
+<div id="ramblingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ramblingsModalTitle" onclick="if(event.target===this) closeRamblingsModal()">
+<div class="modal-card">
+<div id="ramblingsModalTitle" class="modal-title">Day Saved</div>
+<div class="modal-actions">
+<a id="ramblingsLink" class="modal-link" href="https://dbean935.github.io/ramblings-2027/" target="_blank" rel="noopener" onclick="closeRamblingsModal()">Open Ramblings</a>
+<button type="button" class="modal-dismiss" onclick="closeRamblingsModal()">Done</button>
+</div>
+</div>
+</div>
+
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbx47NuyIdHCQcGlDJA9jJNaOoy59PTO9MCAUr4T8YlXcjs1oYTpJV1gjEKUV_Z-CWVAdg/exec';
+const RAMBLINGS_URL = 'https://dbean935.github.io/ramblings-2027/';
 
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -406,6 +443,7 @@ return json.data;
 
 function handleUnauthorized() {
 localStorage.removeItem(PIN_KEY);
+closeRamblingsModal();
 activeTab = 'log';
 document.getElementById('tabLog').className = 'tab-btn active';
 document.getElementById('tabScorecard').className = 'tab-btn';
@@ -418,6 +456,25 @@ document.getElementById('saveBar').style.display = 'none';
 document.getElementById('tabBar').style.display = 'none';
 document.getElementById('pinScreen').style.display = 'block';
 }
+
+function openRamblingsModal(dateStr, pts) {
+if (document.activeElement && typeof document.activeElement.blur === 'function') {
+document.activeElement.blur();
+}
+document.getElementById('ramblingsModalTitle').textContent = `Day Saved · ${pts} pts`;
+const url = new URL(RAMBLINGS_URL, window.location.href);
+url.searchParams.set('date', dateStr);
+document.getElementById('ramblingsLink').href = url.toString();
+document.getElementById('ramblingsModal').classList.add('open');
+}
+
+function closeRamblingsModal() {
+document.getElementById('ramblingsModal').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => {
+if (e.key === 'Escape') closeRamblingsModal();
+});
 
 async function unlock() {
 const pin = document.getElementById('pinInput').value.trim();
@@ -694,16 +751,24 @@ return;
 }
 }
 
+const savedDate = state.dateStr;
+const savedPts = (state.fitness || 0) + (state.noLFood || 0) + (state.eightPm || 0) + (state.sugar || 0) + (state.stretch || 0);
+const wasFirstSave = !state.isLogged && [state.fitness, state.noLFood, state.eightPm, state.sugar, state.stretch].some(v => v !== null && v !== undefined);
+
 const btn = document.getElementById('saveBtn');
 btn.disabled = true; btn.textContent = 'Saving...';
 try {
 const res = await apiPost({ action: 'save', payload: state });
-showToast(res.nextData.dateStr !== res.savedDate ? `Saved ${res.savedDate} → Next unlogged` : `Saved ${res.savedDate}!`);
 todayStr = res.todayStr;
 nextUnloggedStr = res.nextUnloggedStr;
 state = res.nextData;
 if (!state.reasons) state.reasons = { noLFood: '', eightPm: '', sugar: '' };
 render();
+if (wasFirstSave) {
+openRamblingsModal(res.savedDate || savedDate, savedPts);
+} else {
+showToast(res.nextData.dateStr !== res.savedDate ? `Saved ${res.savedDate} → Next unlogged` : `Saved ${res.savedDate}!`);
+}
 } catch (e) {
 showToast(e.message, true);
 } finally {
