@@ -3,8 +3,8 @@
   "short_name": "2027 Points",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#12151c",
+  "theme_color": "#12151c",
   "icons": [
     {
       "src": "icon.png",
